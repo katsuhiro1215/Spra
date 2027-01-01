@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\Invoice\InvoiceController;
 // 認証・権限ミドルウェアは admin.php 側の親グループで適用済みのためここでは付与しない
 
 // 請求書管理
+// resource の /invoice/{invoice} に取られないよう、先に定義する
+Route::get('/invoice/export/accounting', [InvoiceController::class, 'exportAccounting'])->name('invoice.export-accounting');
 Route::resource('invoice', InvoiceController::class);
 Route::prefix('invoice')->name('invoice.')->group(function () {
     Route::get('/overdue', [InvoiceController::class, 'overdueList'])->name('overdue');

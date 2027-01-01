@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Invoice;
 
+use App\Exports\AccountingSalesCsv;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\InvoiceRequest;
 use App\Models\Contract;
@@ -17,6 +18,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InvoiceController extends Controller
 {
@@ -48,6 +50,28 @@ class InvoiceController extends Controller
             'stats'    => $stats,
             'statuses' => Invoice::STATUSES,
         ]);
+    }
+
+    /**
+     * 会計システム(SproutBooks)向けの売上CSVを、発行日の期間で書き出す
+     */
+    public function exportAccounting(Request $request): StreamedResponse
+    {
+        $period = $request->validate([
+            'start_date' => ['required', 'date_format:Y-m-d'],
+            'end_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:start_date'],
+        ], attributes: [
+            'start_date' => '開始日',
+            'end_date' => '終了日',
+        ]);
+
+        $csv = new AccountingSalesCsv($period['start_date'], $period['end_date']);
+
+        return response()->streamDownload(
+            fn() => $csv->write(fopen('php://output', 'w')),
+            $csv->filename(),
+            ['Content-Type' => 'text/csv; charset=UTF-8']
+        );
     }
 
     public function show(string $id): Response

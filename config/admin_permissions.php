@@ -47,6 +47,7 @@ return [
         'history' => '変更履歴',
         'status' => 'ステータス変更',
         'bulk-status' => 'ステータス一括変更',
+        'export-accounting' => '会計用CSVの書き出し',
     ],
 
     /*

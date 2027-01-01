@@ -13,6 +13,7 @@ import { PlusIcon, FunnelIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { PageConfig } from "@/Constants/PageConfig";
 import { INVOICE_STATUS_OPTIONS } from "@/Constants/SelectOptions";
 import InvoicesTable from "./_components/InvoicesTable";
+import AccountingExport from "./_components/AccountingExport";
 
 export default function Index({ invoices, filters = {}, stats = {} }) {
     // ========================================
@@ -260,6 +261,8 @@ export default function Index({ invoices, filters = {}, stats = {} }) {
                         </div>
                     </Card>
                 )}
+
+                <AccountingExport />
 
                 {/* テーブル */}
                 <InvoicesTable
