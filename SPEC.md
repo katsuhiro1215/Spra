@@ -140,7 +140,7 @@ Media（画像アップロード＋バリアント自動生成）、Analytics（
 - `Invoice::STATUSES`: `draft`下書き→`sent`送付済み→`viewed`確認済み→`paid`支払済み、または`overdue`期限超過/`cancelled`キャンセル。`invoice_number`は`INV-{YYYYMM}-{4桁連番}`形式で自動採番（`ReferenceNumberService`）。
 - 月次自動請求（`GenerateMonthlyInvoices`）・督促（`SendOverdueInvoiceReminders`）・下書き未送信分の送付（`SendPendingInvoices`）をバッチで実行。
 - クライアントは `/invoice-payment/{token}` の公開ページから入金報告が可能。
-- 会計用CSVの書き出し（`/admin/invoice/export/accounting`、`AccountingSalesCsv`）: 請求書一覧で発行日の期間を指定し、会計システム SproutBooks に取り込む売上CSVを書き出す。対象は`draft`と削除済みを除く請求書（`cancelled`も出す）。金額は円未満を四捨五入、入金日は完了した入金の`payment_date`。列の名前と形は取り込み側との約束なので、変えるときは SproutBooks 側も合わせる。権限は`invoice.export-accounting`（本番投入後は`php artisan admin:sync-permissions`が必要）。
+- 会計用CSVの書き出し（`/admin/invoice/export/accounting`、`AccountingSalesCsv`）: 請求書一覧で発行日の期間を指定し、会計システム SproutBooks に取り込む売上CSVを書き出す。対象は`draft`と削除済みを除く請求書（`cancelled`も出す）。金額は円未満を四捨五入、入金日は完了した入金の`payment_date`。列の名前と形は取り込み側との約束なので、変えるときは SproutBooks 側も合わせる。権限は`invoice.export-accounting`（本番投入後は`php artisan admin:sync-permissions`が必要。同期はロールへの付与をしないので、最高管理者以外に使わせる場合は権限画面で付与する）。
 
 ### 5.6 Points / Membership
 - `PointTransaction`/`PointRedemption`/`PointReward`/`PointCatalogItem`、`CompanyMembership`+`MembershipRank`（年間利用額に応じたランク自動再計算バッチあり）。
